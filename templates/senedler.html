@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sənədlərim</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body { display: flex !important; flex-direction: row !important; min-height: 100vh !important; margin: 0 !important; }
+        .sag-teref { display: flex !important; flex-direction: column !important; flex: 1 !important; width: 100% !important; }
+        .ust-bar { width: 100% !important; }
+        .esas-iceriq { width: 100% !important; padding: 35px !important; flex: 1 !important; }
+        .senedler-qutu { background: white; padding: 40px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); min-height: 400px; }
+        .senedler-basliq { font-size: 22px; font-weight: bold; color: #8b754e; margin-bottom: 25px; }
+        .senedler-metn { color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 40px; }
+        .senedler-bosh { color: #555; font-size: 14px; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <aside class="sol-menyu">
+        <a href="/home" class="logo">
+            <span class="logo-icon">T</span>
+            <span class="logo-text">
+                <strong>TƏHSİL PORTALI</strong>
+                <small>ŞƏXSİ KABİNET</small>
+            </span>
+        </a>
+        <div class="menu-heading">ƏSAS MENYU</div>
+        <nav class="menu-links">
+            <a href="/home" class="sol-link"><span class="menu-icon">🏠</span><span>Xidmətlər</span></a>
+            <a href="/senedler" class="sol-link aktiv"><span class="menu-icon">📄</span><span>Sənədlərim</span></a>
+            <a href="/ödenş" class="sol-link"><span class="menu-icon">💰</span><span>Ödəniş</span></a>
+            <a href="/mektub" class="sol-link"><span class="menu-icon">✉️</span><span>Məktub yaz</span></a>
+            <a href="/tenzimlendirme" class="sol-link"><span class="menu-icon">⚙️</span><span>Tənzimləmələr</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-divider"></div>
+            <a href="/logout" class="sol-link logout-link"><span class="menu-icon">↪</span><span>Çıxış</span></a>
+        </div>
+    </aside>
+
+    <div class="sag-teref">
+        <header class="ust-bar">
+            <div class="breadcrumb"><strong>Sənədlərim</strong></div>
+            <div class="profile-area">
+                <div class="notification-icon">♧<span class="notification-dot"></span></div>
+                <div class="profile-divider"></div>
+               <div class="profile-avatar">{{ session.get('user_name', 'İ')[0] | upper }}</div>
+                <div class="profile-info">
+                    <strong>{{ session.get('user_name', 'İstifadəçi') }}</strong>
+                    <small>İstifadəçi</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="esas-iceriq">
+            <div class="senedler-qutu">
+                <div class="senedler-basliq">ELEKTRON SƏNƏDLƏR</div>
+                <div class="senedler-metn">Hörmətli istifadəçi! Bu bölmədə sizin informasiya sistemlərində mövcud olan məlumatlarınıza dair elektron sənədlər saxlanılır.</div>
+                <div class="senedler-bosh">Hazırda sizin hər hansı bir elektron sənədiniz mövcud deyil.</div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Xidmətlər - Təhsil Portalı{% endblock %}
+{% block page_name %}Xidmətlər{% endblock %}
+
+{% block extra_css %}
+<style>
+    .kartlar-qutusu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .kart { background: white; padding: 40px 25px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-decoration: none; min-height: 140px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: bold; color: #333; font-size: 15px; transition: transform 0.2s; }
+    .kart:hover { transform: translateY(-3px); color: #8b754e; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="kartlar-qutusu">
+    <a href="/mektub" class="kart">Peşə Təhsili Qəbulu</a>
+    <a href="/mektub" class="kart">SABAH Qrupları</a>
+    <a href="/mektub" class="kart">Ali və Orta İxtisas</a>
+    <a href="/mektub" class="kart">Əlavə Təhsil</a>
+    <a href="/mektub" class="kart">Xaricdə Təhsil</a>
+    <a href="/mektub" class="kart">Köçürülmə Bölməsi</a>
+</div>
+{% endblock %}

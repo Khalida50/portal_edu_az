@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tənzimləmələr</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body { display: flex !important; flex-direction: row !important; min-height: 100vh !important; margin: 0 !important; }
+        .sag-teref { display: flex !important; flex-direction: column !important; flex: 1 !important; width: 100% !important; }
+        .ust-bar { width: 100% !important; }
+        .esas-iceriq { width: 100% !important; padding: 35px !important; flex: 1 !important; }
+        .ayarlar-qutu { background: white; padding: 40px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); min-height: 350px; }
+        .ayarlar-basliq { font-size: 22px; font-weight: bold; color: #8b754e; margin-bottom: 15px; }
+        .ayar-satir { display: flex; align-items: center; background: #f9f9f9; padding: 12px 20px; margin-bottom: 15px; border-radius: 4px; justify-content: space-between; gap: 15px; }
+        .ayar-ad { font-size: 13px; font-weight: bold; color: #333; width: 150px; text-transform: uppercase; }
+        .ayar-deyer { font-size: 14px; color: #555; flex: 1; }
+        .ayar-input { padding: 8px 12px; border: 1px solid #8b754e; border-radius: 4px; font-size: 14px; flex: 1; outline: none; }
+        .dayis-btn { background: #2e6337; color: white; border: none; padding: 10px 25px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .dayis-btn:hover { background: #234d2a; }
+        .ovlad-btn { background: #2c2c2c; color: white; border: none; padding: 12px 20px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        .ovlad-form { display: none; gap: 10px; margin-top: 15px; background: #f9f9f9; padding: 15px; border-radius: 4px; align-items: center; }
+        .ovlad-kart { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 12px 20px; border-left: 4px solid #8b754e; margin-top: 10px; border-radius: 4px; font-size: 14px; color: #333; }
+        .sil-btn { background: #b83232; color: white; border: none; padding: 6px 14px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <aside class="sol-menyu">
+        <a href="/home" class="logo">
+            <span class="logo-icon">T</span>
+            <span class="logo-text">
+                <strong>TƏHSİL PORTALI</strong>
+                <small>ŞƏXSİ KABİNET</small>
+            </span>
+        </a>
+        <div class="menu-heading">ƏSAS MENYU</div>
+        <nav class="menu-links">
+            <a href="/home" class="sol-link"><span class="menu-icon">🏠</span><span>Xidmətlər</span></a>
+            <a href="/senedler" class="sol-link"><span class="menu-icon">📄</span><span>Sənədlərim</span></a>
+            <a href="/ödenş" class="sol-link"><span class="menu-icon">💰</span><span>Ödəniş</span></a>
+            <a href="/mektub" class="sol-link"><span class="menu-icon">✉️</span><span>Məktub yaz</span></a>
+            <a href="/tenzimlendirme" class="sol-link aktiv"><span class="menu-icon">⚙️</span><span>Tənzimləmələr</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-divider"></div>
+            <a href="/logout" class="sol-link logout-link"><span class="menu-icon">↪</span><span>Çıxış</span></a>
+        </div>
+    </aside>
+
+    <div class="sag-teref">
+        <header class="ust-bar">
+            <div class="breadcrumb"><strong>Tənzimləmələr</strong></div>
+            <div class="profile-area">
+                <div class="notification-icon">♧<span class="notification-dot"></span></div>
+                <div class="profile-divider"></div>
+                <div class="profile-avatar">{{ session.get('user_name', 'İ')[0] | upper }}</div>
+                <div class="profile-info">
+                    <strong>{{ session.get('user_name', 'İstifadəçi') }}</strong>
+                    <small>İstifadəçi</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="esas-iceriq">
+            <div class="ayarlar-qutu">
+                <div class="ayarlar-basliq">Tənzimləmələr</div>
+                
+                <div class="ayar-satir">
+                    <div class="ayar-ad">E-poçt</div>
+                    <div class="ayar-deyer" id="emailMetn">insan@numune.az</div>
+                    <input type="text" class="ayar-input" id="emailInput" style="display: none;">
+                    <button class="dayis-btn" id="emailBtn" onclick="duzelisEt('email')">Dəyiş</button>
+                </div>
+
+                <div class="ayar-satir">
+                    <div class="ayar-ad">Mobil nömrə</div>
+                    <div class="ayar-deyer" id="phoneMetn">+994 50 123 45 67</div>
+                    <input type="text" class="ayar-input" id="phoneInput" style="display: none;">
+                    <button class="dayis-btn" id="phoneBtn" onclick="duzelisEt('phone')">Dəyiş</button>
+                </div>
+
+                <button class="ovlad-btn" onclick="ovladFormAc()">Övlad əlavə et ⬇</button>
+                
+                <div class="ovlad-form" id="ovladForm">
+                    <input type="text" class="ayar-input" id="ovladAd" placeholder="Övladın adı və soyadı">
+                    <input type="text" class="ayar-input" id="ovladFin" placeholder="FİN kod (məs: 5DF539)" maxlength="7">
+                    <button class="dayis-btn" onclick="ovladYaddaSaxla()">Əlavə et</button>
+                </div>
+
+                <div id="ovladSiyahi"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        fetch('/api/ayarlar')
+            .then(r => r.json())
+            .then(data => {
+                if (data.email) document.getElementById('emailMetn').innerText = data.email;
+                if (data.phone) document.getElementById('phoneMetn').innerText = data.phone;
+            });
+
+        function duzelisEt(nov) {
+            let metn = document.getElementById(nov + 'Metn');
+            let input = document.getElementById(nov + 'Input');
+            let btn = document.getElementById(nov + 'Btn');
+
+            if (btn.innerText === 'Dəyiş') {
+                input.value = metn.innerText;
+                metn.style.display = 'none';
+                input.style.display = 'block';
+                input.focus();
+                btn.innerText = 'Yadda saxla';
+                btn.style.background = '#8b754e';
+            } else {
+                let yeniDeyer = input.value.trim();
+                if (yeniDeyer !== '') {
+                    metn.innerText = yeniDeyer;
+                    let gonderilen = {};
+                    gonderilen[nov] = yeniDeyer;
+                    fetch('/api/ayarlar', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(gonderilen)
+                    });
+                }
+                input.style.display = 'none';
+                metn.style.display = 'block';
+                btn.innerText = 'Dəyiş';
+                btn.style.background = '#2e6337';
+            }
+        }
+
+        function ovladFormAc() {
+            let form = document.getElementById('ovladForm');
+            form.style.display = form.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function ovladYaddaSaxla() {
+            let ad = document.getElementById('ovladAd').value.trim();
+            let fin = document.getElementById('ovladFin').value.trim().toUpperCase();
+            if (!ad || !fin) return;
+
+            let siyahi = document.getElementById('ovladSiyahi');
+            let kart = document.createElement('div');
+            kart.className = 'ovlad-kart';
+            kart.innerHTML = '<span><strong>Övlad:</strong> ' + ad + ' · <strong>FİN:</strong> ' + fin + '</span>' +
+                             '<button class="sil-btn" onclick="this.parentElement.remove()">Sil</button>';
+            siyahi.appendChild(kart);
+
+            document.getElementById('ovladAd').value = '';
+            document.getElementById('ovladFin').value = '';
+            document.getElementById('ovladForm').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

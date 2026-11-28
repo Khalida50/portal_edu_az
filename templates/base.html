@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Şəxsi Kabinet{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { display: flex !important; flex-direction: row !important; min-height: 100vh !important; margin: 0 !important; }
+        .sag-teref { display: flex !important; flex-direction: column !important; flex: 1 !important; width: 100% !important; }
+        .ust-bar { width: 100% !important; }
+        .esas-iceriq { width: 100% !important; padding: 35px !important; flex: 1 !important; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <aside class="sol-menyu">
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">T</span>
+            <span class="logo-text">
+                <strong>TƏHSİL PORTALI</strong>
+                <small>ŞƏXSİ KABİNET</small>
+            </span>
+        </a>
+
+        <div class="menu-heading">ƏSAS MENYU</div>
+
+        <nav class="menu-links">
+            <a href="{{ url_for('home') }}" class="sol-link aktiv">
+                <span class="menu-icon">🏠</span>
+                <span>Xidmətlər</span>
+            </a>
+
+            <a href="{{ url_for('senedler') }}" class="sol-link">
+                <span class="menu-icon">📄</span>
+                <span>Sənədlərim</span>
+            </a>
+
+            <a href="{{ url_for('ödenş') }}" class="sol-link">
+                <span class="menu-icon">💰</span>
+                <span>Ödəniş</span>
+            </a>
+
+            <a href="{{ url_for('mektub') }}" class="sol-link">
+                <span class="menu-icon">✉️</span>
+                <span>Məktub yaz</span>
+            </a>
+
+            <a href="{{ url_for('tenzimlendirme') }}" class="sol-link">
+                <span class="menu-icon">⚙️</span>
+                <span>Tənzimləmələr</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-divider"></div>
+            <a href="{{ url_for('logout') }}" class="sol-link logout-link" id="logoutLink">
+                <span class="menu-icon">↪</span>
+                <span>Çıxış</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="sag-teref">
+        <header class="ust-bar">
+            <div class="breadcrumb">
+                <strong>{% block page_name %}Şəxsi kabinet{% endblock %}</strong>
+            </div>
+
+            <div class="profile-area">
+                <div class="notification-icon" title="Bildirişlər">
+                    ♧
+                    <span class="notification-dot"></span>
+                </div>
+                <div class="profile-divider"></div>
+              <div class="profile-avatar">{{ session.get('user_name', 'İ')[0] | upper }}</div>
+
+                <div class="profile-info">
+                    <strong>{{ session.get('user_name', 'İstifadəçi') }}</strong>
+                    <small>İstifadəçi</small>
+                </div>
+                <div class="profile-dropdown" id="profileDropdown" hidden>
+                    <a href="{{ url_for('tenzimlendirme') }}">Profil tənzimləmələri</a>
+                    <a href="{{ url_for('logout') }}" id="profileLogout" style="display:block; padding: 8px 12px; color: red; text-decoration: none;">Çıxış</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="esas-iceriq">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

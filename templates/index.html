@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş - Təhsil Portalı</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #f5f5f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .login-qutu { background: white; padding: 45px 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); width: 100%; max-width: 400px; }
+        .logo-basliq { color: #8b754e; font-weight: bold; font-size: 16px; text-align: center; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .alt-basliq { color: #a0a0a0; font-size: 12px; text-align: center; margin-bottom: 30px; font-weight: bold; }
+        .form-qrup { margin-bottom: 20px; }
+        .form-qrup label { display: block; font-size: 12px; font-weight: bold; color: #4a3b2b; margin-bottom: 8px; text-transform: uppercase; }
+        .form-qrup input { width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; outline: none; transition: border-color 0.2s; }
+        .form-qrup input:focus { border-color: #8b754e; }
+        .giris-btn { width: 100%; background: #8b754e; color: white; border: none; padding: 14px; border-radius: 4px; font-size: 14px; font-weight: bold; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
+        .giris-btn:hover { background: #6e5c3d; }
+        .test-melumat { margin-top: 25px; padding-top: 15px; border-top: 1px solid #eee; font-size: 12px; color: #777; text-align: center; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div class="login-qutu">
+        <div class="logo-basliq">TƏHSİL PORTALI</div>
+        <div class="alt-basliq">ŞƏXSİ KABİNETƏ GİRİŞ</div>
+
+        <form method="POST" action="/login" autocomplete="off">
+            <div class="form-qrup">
+                <label for="full_name">Ad və Soyad</label>
+                <input type="text" id="full_name" name="full_name" placeholder="Məsələn: Xalidə Baxşəliyeva" autocomplete="off" oninput="this.value = this.value.replace(/[^a-zA-ZəöğüçşİıƏÖĞÜÇŞ\s]/g, '')" required>
+            </div>
+            <div class="form-qrup">
+                <label for="fin_code">FİN Kod</label>
+                <input type="text" id="fin_code" name="fin_code" placeholder="Məsələn: 6KB1235" maxlength="7" autocomplete="off" required>
+            </div>
+            <div class="form-qrup">
+                <label for="password">Şifrə</label>
+                <input type="password" id="password" name="password" placeholder="•••••" autocomplete="off" required>
+            </div>
+            <button type="submit" class="giris-btn">DAXİL OL</button>
+        </form>
+
+        <div class="test-melumat">
+            Test üçün giriş məlumatları:<br>
+            FİN: <strong>6KB1235</strong> | Şifrə: <strong>12345</strong>
+        </div>
+    </div>
+</body>
+</html>
